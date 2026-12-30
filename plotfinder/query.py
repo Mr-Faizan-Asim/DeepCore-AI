@@ -24,7 +24,7 @@ GENRE_WORDS = {
     "drama": "dramas?",
     "fantasy": "fantasy|fantasies",
     "history": "historical",
-    "music": "musicals?",
+    "music": "musicals?|(?<=not )music|(?<=no )music|music (?=films?|movies?)",
     "mystery": "mystery|mysteries|whodunit",
     "sport": "sports?",
     "thriller": "thrillers?",
