@@ -1,0 +1,15 @@
+numpy>=1.26
+scipy>=1.11
+scikit-learn>=1.4
+faiss-cpu>=1.8
+snowballstemmer>=2.2
+flask>=3.0
+
+# Optional: transformer embeddings (python -m rag_pipeline ingest --embedder minilm)
+# sentence-transformers>=3.0
+
+# Optional: read PDF files
+# pypdf>=4.0
+
+# Tests
+pytest>=8.0
