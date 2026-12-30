@@ -28,6 +28,7 @@ DeepCore-AI/
 ├─ dna-change-prediction-using-decisiontree*.ipynb    # DNA change / decision tree experiments
 ├─ dna-classification-and-disease-risk-prediction.ipynb
 ├─ fine-tuning-bert-with-hugging-face-for-text-cl...ipynb  # BERT fine-tune notebook (text classification)
+├─ plotfinder/                                       # film search and recommendations, built on rag_pipeline
 ├─ rag_pipeline/                                     # RAG: ask questions about this repo
 ├─ tuberculosis-classification-from-chest-x-ray.ipynb
 └─ README.md
@@ -46,6 +47,17 @@ python -m rag_pipeline ask "What learning rate was used to fine-tune BERT on IMD
 ```
 
 Answers come with the notebook and cell they were found in. See [rag_pipeline/README.md](rag_pipeline/README.md).
+
+---
+
+## PlotFinder: find films by describing them
+
+```bash
+pip install -r rag_pipeline/requirements.txt
+python -m plotfinder serve
+```
+
+A conversational film search and recommender. See [plotfinder/README.md](plotfinder/README.md).
 
 ---
 
