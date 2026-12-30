@@ -46,6 +46,8 @@ class Conversation:
         query, results, film = self.update(message)
         if film:
             return Reply(answers.fact(message, film), query)
+        if not results.matches and _MORE.match(message) and self.shown:
+            return Reply(answers.NOTHING_MORE, query, results)
         return Reply(answers.recommend(query, results, self.llm), query, results)
 
     def update(self, message: str) -> tuple[Query, Results | None, Film | None]:

@@ -10,6 +10,7 @@ from .query import Query, fold
 from .search import Match, Results
 
 NOTHING_FOUND = "I could not find a film like that. Try describing the plot, or name a genre, actor or decade."
+NOTHING_MORE = "That is everything I have for this request. Try changing it a little."
 NOTHING_TO_SEARCH = "Tell me what you feel like watching: a plot, a genre, a director, or a film you liked."
 
 SYSTEM_PROMPT = """You are a friendly film guide. Recommend only from the numbered films, never any other title.

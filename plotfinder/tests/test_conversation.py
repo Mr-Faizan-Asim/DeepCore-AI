@@ -1,6 +1,6 @@
 import pytest
 
-from plotfinder import catalogue
+from plotfinder import answers, catalogue
 from plotfinder.conversation import Conversation
 from plotfinder.search import FilmSearch
 
@@ -68,3 +68,9 @@ def test_reference_that_does_not_exist(chat):
 
 def test_first_message_can_look_like_a_refinement(chat):
     assert films(chat.send("without any horror, a film about space"))
+
+
+def test_running_out_does_not_loosen_the_request(chat):
+    chat.send("scary films from the 80s")
+    reply = chat.send("more")
+    assert films(reply) == [] and reply.text == answers.NOTHING_MORE

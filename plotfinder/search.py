@@ -53,7 +53,10 @@ class FilmSearch:
         self.position = {film.label: i for i, film in enumerate(films)}
 
     def search(self, query: Query, k: int = 5, seen: frozenset[str] = frozenset()) -> Results:
-        """Films for a request. Labels in `seen` are left out."""
+        """Films for a request. Labels in `seen` are left out.
+
+        Filters are only relaxed for a first answer. Someone asking for more wants the same kind.
+        """
         text, coverage = self._text_scores(query.text)
         relevance = self._relevance(query, text)
         if relevance is None:
@@ -63,7 +66,7 @@ class FilmSearch:
         excluded = set(seen)
         if query.similar_to:
             excluded.add(query.similar_to.label)
-        for filters, relaxed in self._attempts(query.filters):
+        for filters, relaxed in [(query.filters, ())] if seen else self._attempts(query.filters):
             allowed = [
                 i for i, film in enumerate(self.films)
                 if film.label not in excluded and relevance[i] > 0 and filters.match(film)
