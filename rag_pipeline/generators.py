@@ -54,12 +54,14 @@ class LlmGenerator:
         passages = "\n\n".join(
             f"[{n}] {hit.chunk.source}, {hit.chunk.location}\n{hit.chunk.text}" for n, hit in enumerate(hits, 1)
         )
+        text = self.complete(SYSTEM_PROMPT, f"Passages:\n\n{passages}\n\nQuestion: {question}")
+        return drop_unknown_citations(text, len(hits))
+
+    def complete(self, system: str, user: str) -> str:
+        """Send one prompt and return the reply. Raises RuntimeError when the endpoint fails."""
         body = {
             "model": self.model,
-            "messages": [
-                {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user", "content": f"Passages:\n\n{passages}\n\nQuestion: {question}"},
-            ],
+            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
         }
         headers = {"Content-Type": "application/json"}
         if self.api_key:
@@ -74,16 +76,23 @@ class LlmGenerator:
             raise RuntimeError(f"LLM request failed: {error}") from error
         if not text:
             raise RuntimeError("LLM request failed: empty answer")
-        # Remove citations to passages that were never supplied.
-        return re.sub(
-            r"\s?\[(\d+)\]", lambda m: m.group(0) if 1 <= int(m.group(1)) <= len(hits) else "", text
-        ).strip()
+        return text
+
+
+def drop_unknown_citations(text: str, count: int) -> str:
+    """Remove [n] citations to passages that were never supplied."""
+    return re.sub(r"\s?\[(\d+)\]", lambda m: m.group(0) if 1 <= int(m.group(1)) <= count else "", text).strip()
+
+
+def llm_from_environment() -> LlmGenerator | None:
+    """The LLM named by RAG_LLM_MODEL, or None when it is not set."""
+    model = os.environ.get("RAG_LLM_MODEL")
+    if not model:
+        return None
+    base_url = os.environ.get("RAG_LLM_BASE_URL", "https://api.openai.com/v1")
+    return LlmGenerator(base_url, model, os.environ.get("RAG_LLM_API_KEY", ""))
 
 
 def default_generator():
     """Use an LLM when RAG_LLM_MODEL is set, otherwise quote the sources."""
-    model = os.environ.get("RAG_LLM_MODEL")
-    if not model:
-        return ExtractiveGenerator()
-    base_url = os.environ.get("RAG_LLM_BASE_URL", "https://api.openai.com/v1")
-    return LlmGenerator(base_url, model, os.environ.get("RAG_LLM_API_KEY", ""))
+    return llm_from_environment() or ExtractiveGenerator()
