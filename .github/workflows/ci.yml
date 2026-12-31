@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: |
+            rag_pipeline/requirements.txt
+            langgraph_rag/requirements.txt
+      - run: pip install -r langgraph_rag/requirements.txt
+      - run: python -m pytest -q rag_pipeline/tests plotfinder/tests langgraph_rag/tests
+      - name: Build the index and score both pipelines
+        run: |
+          python -m langgraph_rag ingest
+          python -m langgraph_rag eval
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t deepcore-rag .
+      - name: Start the API and ask a question
+        run: |
+          docker run -d --name rag -p 8000:8000 deepcore-rag
+          for i in $(seq 1 30); do curl -sf localhost:8000/health && break; sleep 2; done
+          curl -sf localhost:8000/ask -H 'Content-Type: application/json' \
+            -d '{"question": "Which pretrained base model is used for tuberculosis detection on chest X-rays?"}' > answer.json
+          python3 -c "import json; a = json.load(open('answer.json')); print(a['answer']); assert a['found'] and 'EfficientNetB0' in a['answer']"
+      - if: failure()
+        run: docker logs rag

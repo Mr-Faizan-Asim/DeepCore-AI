@@ -1,0 +1,239 @@
+{
+ "note": "Written after the rewriter was built, so not held out. Variants reword questions from rag_pipeline/eval/questions.json with typos, American spellings and short forms. In each conversation only the second turn is scored; it only makes sense after the first.",
+ "variants": [
+  {
+   "question": "Which pretrained base model is used for TB detection on chest xrays?",
+   "sources": [
+    "tuberculosis-classification-from-chest-x-ray.ipynb"
+   ],
+   "expect": "EfficientNetB0",
+   "of": "Which pretrained base model is used for tuberculosis detection on chest X-rays?"
+  },
+  {
+   "question": "What lr was used to finetune BERT on IMDB?",
+   "sources": [
+    "fine-tuning-bert-with-hugging-face-for-text-classi.ipynb"
+   ],
+   "expect": "learning_rate=2e-5",
+   "of": "What learning rate was used to fine-tune BERT on IMDB?"
+  },
+  {
+   "question": "How is class imbalence handled in the air presure system notebook?",
+   "sources": [
+    "aps-fault-detection.ipynb"
+   ],
+   "expect": "SMOTE",
+   "of": "How is class imbalance handled in the air pressure system notebook?"
+  },
+  {
+   "question": "Which explainabilty methods are applied to the diabetes NN?",
+   "sources": [
+    "DiaXAi_MODEL_+_XAI.ipynb"
+   ],
+   "expect": "Saliency",
+   "of": "Which explainability methods are applied to the diabetes neural network?"
+  },
+  {
+   "question": "What acuracy did the DNA change desicion tree reach?",
+   "sources": [
+    "dna-change-prediction-using-decisiontreeclassifier.ipynb"
+   ],
+   "expect": "52.0",
+   "of": "What accuracy did the DNA change decision tree reach?"
+  },
+  {
+   "question": "What is the grid search range of C for the SVM?",
+   "sources": [
+    "Predictive Maintenance for Heavy Duty.ipynb",
+    "Predictive Maintenance for Heavy Duty Fleet Vehicles: End-to-End Machine Learning Pipeline and AI Decision Support Agent"
+   ],
+   "expect": "0.01, 0.1, 1, 10",
+   "of": "What is the grid search range of C for the support vector machine?"
+  },
+  {
+   "question": "How many componants does the principle component analysis script keep?",
+   "sources": [
+    "Principal component analysis (PCA).py"
+   ],
+   "expect": "n_components=3",
+   "of": "How many components does the PCA example script keep?"
+  },
+  {
+   "question": "Which score measures K-Means clustering quality in the Hackney analysys?",
+   "sources": [
+    "Hackney_Analysis_Colab.ipynb",
+    "Hackney_Accident_Work.ipynb"
+   ],
+   "expect": "silhouette",
+   "of": "Which score measures K-Means cluster quality in the Hackney analysis?"
+  },
+  {
+   "question": "What warm-up ratio is configured for Roberta trainning?",
+   "sources": [
+    "mental-health-finetune-roberta-kaggle.ipynb"
+   ],
+   "expect": "WARMUP_RATIO = 0.1",
+   "of": "What warmup ratio is configured for RoBERTa training?"
+  },
+  {
+   "question": "How are missing bedroom values filed in the house price script?",
+   "sources": [
+    "MultiVariablePredication/multiVariablePred.py"
+   ],
+   "expect": "median",
+   "of": "How are missing bedrooms values filled in the house price script?"
+  },
+  {
+   "question": "Which transformer checkpoint does the mental health classifer start from?",
+   "sources": [
+    "mental-health-finetune-roberta-kaggle.ipynb"
+   ],
+   "expect": "roberta-base",
+   "of": "Which transformer checkpoint does the mental health classifier start from?"
+  },
+  {
+   "question": "Which sensor colums were droped because too many values were mising?",
+   "sources": [
+    "aps-fault-detection.ipynb"
+   ],
+   "expect": "br_000",
+   "of": "Which sensor columns were dropped because too many values were missing?"
+  },
+  {
+   "question": "What does the Bitcoin fear & greed indx tell traders?",
+   "sources": [
+    "bitcoin-sentiment-market-analysis-for-traders.ipynb"
+   ],
+   "expect": "emotional condition",
+   "of": "What does the Bitcoin Fear and Greed Index tell traders?"
+  },
+  {
+   "question": "Which clasifiers are combined to detect AI generated essays?",
+   "sources": [
+    "llm-daigt-excluded-prompts.ipynb"
+   ],
+   "expect": "VotingClassifier",
+   "of": "Which classifiers are combined to detect AI generated essays?"
+  },
+  {
+   "question": "What are the best hikking boots for wintr?",
+   "sources": [],
+   "expect": ""
+  },
+  {
+   "question": "How do I renew a Britsh passport onlne?",
+   "sources": [],
+   "expect": ""
+  },
+  {
+   "question": "Wich guitar strings are best for jaz?",
+   "sources": [],
+   "expect": ""
+  },
+  {
+   "question": "What is the capitol city of Mongolia?",
+   "sources": [],
+   "expect": ""
+  },
+  {
+   "question": "How does photosynthesys work in plants?",
+   "sources": [],
+   "expect": ""
+  },
+  {
+   "question": "Who won the footbal world cup in 2018?",
+   "sources": [],
+   "expect": ""
+  }
+ ],
+ "conversations": [
+  {
+   "turns": [
+    "Which transformer checkpoint does the mental health classifier start from?",
+    "What warmup ratio is configured for it?"
+   ],
+   "sources": [
+    "mental-health-finetune-roberta-kaggle.ipynb"
+   ],
+   "expect": "WARMUP_RATIO = 0.1",
+   "of": "What warmup ratio is configured for RoBERTa training?"
+  },
+  {
+   "turns": [
+    "Which pretrained base model is used for tuberculosis detection on chest X-rays?",
+    "How does that notebook compensate for unequal class sizes?"
+   ],
+   "sources": [
+    "tuberculosis-classification-from-chest-x-ray.ipynb"
+   ],
+   "expect": "class_weight",
+   "of": "How does the TB notebook compensate for unequal class sizes?"
+  },
+  {
+   "turns": [
+    "Which classifiers are combined to detect AI generated essays?",
+    "What n-gram sizes does its TF-IDF vectorizer use?"
+   ],
+   "sources": [
+    "llm-daigt-excluded-prompts.ipynb"
+   ],
+   "expect": "ngram_range=(3, 5)",
+   "of": "What n-gram sizes does the TF-IDF vectorizer use for essay detection?"
+  },
+  {
+   "turns": [
+    "How many rows are in the Amazon sales dataset?",
+    "Which Python library draws its revenue by region pie chart?"
+   ],
+   "sources": [
+    "amazon-sales-dataset-analysis-0f407a.ipynb"
+   ],
+   "expect": "px.pie",
+   "of": "Which Python library draws the revenue by region pie chart for Amazon?"
+  },
+  {
+   "turns": [
+    "What accuracy did the DNA change decision tree reach?",
+    "Which columns are removed before training it?"
+   ],
+   "sources": [
+    "dna-change-prediction-using-decisiontreeclassifier.ipynb"
+   ],
+   "expect": "Sample_ID",
+   "of": "Which columns are removed before training the DNA decision tree?"
+  },
+  {
+   "turns": [
+    "How much does a missed failure cost in the Scania truck problem?",
+    "Which sensor columns were dropped in that notebook because too many values were missing?"
+   ],
+   "sources": [
+    "aps-fault-detection.ipynb"
+   ],
+   "expect": "br_000",
+   "of": "Which sensor columns were dropped because too many values were missing?"
+  },
+  {
+   "turns": [
+    "What warmup ratio is configured for RoBERTa training?",
+    "And the maximum token length?"
+   ],
+   "sources": [
+    "mental-health-finetune-roberta-kaggle.ipynb"
+   ],
+   "expect": "MAX_LENGTH = 128",
+   "of": "What is the maximum token length for the RoBERTa model?"
+  },
+  {
+   "turns": [
+    "What test accuracy did logistic regression get on the Pima diabetes data?",
+    "How are outliers dealt with in that dataset?"
+   ],
+   "sources": [
+    "data-preprocessing-feature-engineering.ipynb"
+   ],
+   "expect": "replace_with_thresholds",
+   "of": "How are outliers dealt with in the diabetes feature engineering notebook?"
+  }
+ ]
+}

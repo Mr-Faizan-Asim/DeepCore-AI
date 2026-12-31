@@ -9,7 +9,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-SKIP_DIRS = {".git", ".venv", "venv", "env", "node_modules", "__pycache__", ".ipynb_checkpoints", "rag_pipeline"}
+SKIP_DIRS = {".git", ".venv", "venv", "env", "node_modules", "__pycache__", ".ipynb_checkpoints", "rag_pipeline", "langgraph_rag"}
 TEXT_SUFFIXES = {".md", ".txt", ".py", ".csv", ".ipynb", ".pdf", ""}
 MAX_OUTPUT_CHARS = 2000  # per output
 CSV_PREVIEW_LINES = 15
