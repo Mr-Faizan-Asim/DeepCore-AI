@@ -1,5 +1,7 @@
 # DeepCore-AI
 
+[![CI](https://github.com/Mr-Faizan-Asim/DeepCore-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/Mr-Faizan-Asim/DeepCore-AI/actions/workflows/ci.yml)
+
 > A collection of machine learning & deep learning projects and notebooks — regression, classification, explainable AI, and NLP fine‑tuning experiments.
 
 **Author:** Muhammad Faizan Asim ([mr.faizan.asim@gmail.com](mailto:mr.faizan.asim@gmail.com))
@@ -28,6 +30,7 @@ DeepCore-AI/
 ├─ dna-change-prediction-using-decisiontree*.ipynb    # DNA change / decision tree experiments
 ├─ dna-classification-and-disease-risk-prediction.ipynb
 ├─ fine-tuning-bert-with-hugging-face-for-text-cl...ipynb  # BERT fine-tune notebook (text classification)
+├─ langgraph_rag/                                    # LangGraph RAG: corrective search, conversations, grounding check
 ├─ plotfinder/                                       # film search and recommendations, built on rag_pipeline
 ├─ rag_pipeline/                                     # RAG: ask questions about this repo
 ├─ tuberculosis-classification-from-chest-x-ray.ipynb
@@ -47,6 +50,22 @@ python -m rag_pipeline ask "What learning rate was used to fine-tune BERT on IMD
 ```
 
 Answers come with the notebook and cell they were found in. See [rag_pipeline/README.md](rag_pipeline/README.md).
+
+---
+
+## Ask with LangGraph: corrective, conversational RAG
+
+```bash
+pip install -r langgraph_rag/requirements.txt
+python -m langgraph_rag ingest
+python -m langgraph_rag ask          # a conversation: follow-up questions remember the topic
+python -m langgraph_rag serve        # JSON API, or run it with Docker: docker build -t deepcore-rag .
+```
+
+The same search as `rag_pipeline`, run as a LangGraph state graph. It grades each search and retries
+unsure ones with a rewritten query, remembers conversations by thread, and checks LLM answers against
+their sources. It works offline, or with any OpenAI-compatible LLM. See
+[langgraph_rag/README.md](langgraph_rag/README.md).
 
 ---
 
